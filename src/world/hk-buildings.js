@@ -48,6 +48,16 @@ const SHOPS = [
   ['萬豐米舖', 'MAN FUNG RICE'], ['添好麵家', 'TIM HO NOODLES'], ['合興五金', 'HOP HING HARDWARE'],
   ['新潮影音', 'NEW WAVE AUDIO'], ['安康醫務所', 'ON HONG CLINIC'],
 ];
+
+// Stable business identities for gameplay systems. Visual frontage generation and future
+// shop inventories, staff schedules, customer visits and save data share these IDs.
+export const HK_SHOP_CATALOG = Object.freeze(SHOPS.map(([chinese, english], index) => Object.freeze({
+  id: `hk-shop-${String(index + 1).padStart(2, '0')}`,
+  chinese,
+  english,
+  interiorKind: SHOP_KINDS[SHOP_TYPES[index]] ?? 'grocery',
+})));
+
 const VERTS = [
   '酒家', '押', '麻雀', '大藥房', '金行', '冰室', '時裝', '眼鏡', '找換', '表行', '涼茶', '髮廊',
   '卡拉OK', '旅行社', '海鮮', '火鍋', '燒臘', '茶餐廳', '電器', '賓館', '牙科醫生', '補習中心',

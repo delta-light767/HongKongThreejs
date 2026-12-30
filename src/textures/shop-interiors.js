@@ -4,7 +4,7 @@ import { mulberry32 } from './noise.js';
 
 // Eight invented shop interiors, painted into one atlas. Coordinates below use a
 // 512 px design grid so the low tier can build the same art at half resolution.
-export const SHOP_TYPES = [1, 1, 1, 6, 2, 7, 5, 6, 1, 6, 3, 1, 1, 4, 7, 1, 5, 1, 7, 0, 0, 7, 3, 1, 0, 6, 5, 0];
+export const SHOP_TYPES = [1, 1, 1, 6, 2, 7, 5, 6, 1, 6, 3, 1, 1, 4, 7, 1, 5, 1, 7, 0, 0, 7, 3, 1, 0, 6, 5, 0, 1, 7, 5, 2];
 export const SHOP_KINDS = ['grocery', 'cafe', 'pharmacy', 'fashion', 'salon', 'electronics', 'jewellery', 'hardware'];
 let atlas;
 export function shopInteriorAtlas() {

@@ -19,7 +19,7 @@ for (const body of expectedBodies) {
   assert.ok(spec.wheelbase > 0 && spec.length > 0 && spec.width > 0, `${body} needs dimensions`);
   assert.ok(Array.isArray(spec.wheels) && spec.wheels.length >= 2, `${body} needs wheel definitions`);
   assert.ok(Array.isArray(spec.circles) && spec.circles.length > 0, `${body} needs collision coverage`);
-  assert.ok(spec.vtop?.length === 2 && spec.accel > 0 && spec.brake > 0, `${body} needs drive and brake tuning`);
+  assert.ok((spec.vtop?.length === 2 || spec.vmax?.pavement?.length === 2) && spec.accel > 0 && spec.brake > 0, `${body} needs drive and brake tuning`);
 }
 assert.equal(new Set(expectedBodies).size, expectedBodies.length, 'vehicle body inventory must not contain duplicate IDs');
 

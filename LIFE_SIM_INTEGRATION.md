@@ -5,9 +5,9 @@
 - Repository: `delta-light767/HongKongThreejs`
 - Development branch: `feature/life-sim-integration`
 - Base: the repository's `main` branch, retaining the Causeway Bay / Hong Kong scene.
-- The Hong Kong project was edited in place. The previous standalone `city-world-v16.html` was not copied over the project.
+- The Hong Kong project is being edited in place. The standalone `city-world-v16.html` is a source for selected systems and assets, not a replacement for the Hong Kong project.
 
-## What this first integration commit adds
+## What this first integration adds
 
 - `src/gameplay/life-sim.js`: a small gameplay interaction layer that reuses the existing Three.js scene and player controller.
 - Shop interaction points are generated from `hotels.userData.footprints`, so the number of business interaction points follows the actual ground-floor building inventory rather than a hard-coded handful.
@@ -22,6 +22,19 @@
 - Existing vehicle models, parked fleet, door-entry logic, driver seating, vehicle physics, chase camera, radio and traffic simulation.
 - Existing low/medium/high quality tiers and WebGL renderer.
 
+## city-world-v16 source inventory
+
+The re-uploaded source has now been inspected. The complete source inventory is in [CITY_WORLD_V16_ASSET_INVENTORY.md](./CITY_WORLD_V16_ASSET_INVENTORY.md).
+
+Key findings:
+- 16 skinned Rocketbox human models (9 male, 7 female) and 22 matching animation clips.
+- The clips use the `Bip01_*` rig. The Hong Kong repository's current crowd uses the Mixamo `mixamorig*` rig; direct track assignment is incompatible. The Rocketbox assets should first run on their own rig, with retargeting treated as a separate validated task.
+- 162 embedded GLB asset entries across characters, buildings, shops/interiors, vehicles and props.
+- Source runtime constructs include 16 procedural traffic cars plus a player car, 10 auto-rickshaw instances, 10 procedural bicycle/motorcycle-like rider groups, and 24 procedural shop instances.
+- The source contains a staged wake-up / get-up / wardrobe routine and procedural shop interiors, products, purchase, carry and eat interactions. These are implementation references, not yet integrated into the Hong Kong scene.
+
+The source is statically inspected only. Its embedded models and clips have not yet been extracted into the Hong Kong repository or browser-tested there.
+
 ## Important current limitations
 
 This is an initial code integration, not a completed life-simulation game:
@@ -29,16 +42,18 @@ This is an initial code integration, not a completed life-simulation game:
 1. The home and wardrobe are currently interactive UI/state flows. A physical apartment interior, bed mesh, staged wake-up animation, walk-to-wardrobe animation and visible clothing retint still need implementation.
 2. Shop interactions currently use the real building frontage coordinates, but they are menu-based. Enterable 3D interiors, counters, seating, kitchens, stock shelves, staff work loops, customer queues, food preparation, carrying/eating/cleaning animations and persistent business inventories remain to be built.
 3. The current module does not yet assign the existing Mixamo crowd agents to shop-specific employee schedules. Existing crowd animation and driving systems are retained.
-4. No new custom human GLBs or animation clips from `city-world-v16.html` have been imported. That source file was not present in the connected GitHub workspace during this edit, so its embedded assets cannot honestly be described as integrated.
+4. The 16 Rocketbox models and 22 clips identified in v16 are not yet imported. They use a separate skeleton and need a dedicated loader / rig path before any retargeting.
 5. No browser rendering or performance test has been run for this commit. The static integration test is not a substitute for Playwright/WebGL verification.
 
 ## Vehicle coverage
 
 The repository already has a parked fleet path: each parked spot is taken, its static collider disabled, a live vehicle created, and a player driver attached when the user enters at a door. The existing `tools/any-car-test.mjs` checks the generic fleet takeover flow for representative body classes. It does not, by itself, prove that every rendered vehicle instance in every runtime scene is rideable. A full runtime registry audit should compare all loaded parked fleet entries and moving traffic instances against the drivable-entry registry, then attempt door entry for every unique body type.
 
+The v16 source has additional vehicle models and rider groups, but these have not been transplanted into HongKongThreejs. Keep the Hong Kong vehicle system as the authority for driving physics and add compatible vehicle types through its existing registry rather than introducing a second controller.
+
 ## Next acceptance gates
 
-- [ ] Import the actual user-supplied character assets and animation clips, then retarget and validate them against the repository's Mixamo rig.
+- [ ] Extract and import the Rocketbox models, textures and matching clips as a separate rig family; verify model scale, materials, animation playback and LOD before adding them to the active crowd.
 - [ ] Build a walkable apartment interior with collisions, furniture, bed, staged wake-up animation, wardrobe and visible outfit changes.
 - [ ] Add actual 3D shop interiors to every ground-floor business frontage, not just UI prompts.
 - [ ] Add role-based shop staff/customer schedules, order preparation, service animations, inventory, money persistence and save/load.

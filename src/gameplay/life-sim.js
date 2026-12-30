@@ -53,7 +53,7 @@ export function createLifeSim({ walker, footprints = [], vehicles, avatar, peopl
   });
   // Each actual ground-floor building frontage gets a distinct business instance.
   const open = (title, description, items, handler) => {
-    active = title; wasActive = walker.active; walker.active = false;
+    active = title; if (!panel.classList.contains('open')) { wasActive = walker.active; walker.active = false; }
     panel.querySelector('#life-title').textContent = title; copy.textContent = description;
     actions.replaceChildren();
     for (const item of items) {

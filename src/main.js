@@ -32,6 +32,7 @@ import { createGpuTimer } from './renderer/gpu-timer.js';
 import { preloadCityTextures, cityTextureMaps } from './textures/city.js';
 import { preloadEnvironment } from './textures/environment.js';
 import { createCanopyLighting } from './world/canopy-lighting.js';
+import { createLifeSim } from './gameplay/life-sim.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.get('shot') === '1';
@@ -245,6 +246,10 @@ const toggleThird = () => {
 };
 addEventListener('keydown', (ev) => { if ((ev.code === 'KeyV' || ev.code === 'KeyC') && !ev.repeat && !SHOT) toggleThird(); });
 window.__avatar = avatar;
+// HOME / SHOPS: a lightweight life-sim layer reusing the existing Causeway Bay buildings,
+// Mixamo crowd and vehicle controller rather than creating a second world or physics system.
+const lifeSim = createLifeSim({ walker: controls, footprints: hotels.userData.footprints ?? [], vehicles, avatar, people, scene, shot: SHOT });
+window.__lifeSim = lifeSim;
 // the art-deco minimap (N hides it, Shift+N north up): you and the saved car
 const _mmDir = new THREE.Vector3();
 const minimap = createMinimap({
@@ -316,7 +321,7 @@ function begin() {
 // TOUCH: joystick + drag-look, shown on coarse-pointer devices or after the first touch
 let touch = null;
 const howEl = overlay.querySelector('.how');
-if (OPEN_WORLD && howEl) howEl.innerHTML = '<b>Click to walk</b> — WASD to move, mouse to look, Space to jump, Shift (or Caps Lock) to run, V for third person, E to ride the bike or get into any parked car (C camera, Space handbrake, H horn, R back to the road), M to mute';
+if (OPEN_WORLD && howEl) howEl.innerHTML = '<b>Click to walk</b> — WASD to move, mouse to look, Space to jump, Shift (or Caps Lock) to run, V for third person, E to ride any parked car, F to enter shops, H for home/wardrobe (C camera, Space handbrake, H horn while driving, R recover), M to mute';
 function enableTouch() {
   if (touch || SHOT) return;
   touch = createTouchControls(controls, { audio, onRide: () => vehicles.toggle(), onCamera: () => (vehicles.riding ? vehicles.toggleView() : toggleThird()), onRadio: () => radioNext() });
@@ -569,6 +574,7 @@ function frame(t) {
     prof('walker');
     vehicles.update(dt);
     avatar?.update(dt, { hidden: vehicles.riding });
+    lifeSim.update(dt);
     prof('vehicles');
   }
   if (!SHOT) {

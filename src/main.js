@@ -33,6 +33,7 @@ import { preloadCityTextures, cityTextureMaps } from './textures/city.js';
 import { preloadEnvironment } from './textures/environment.js';
 import { createCanopyLighting } from './world/canopy-lighting.js';
 import { createLifeSim } from './gameplay/life-sim.js';
+import { createNovaWorldStream } from './world/streaming-world.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.get('shot') === '1';
@@ -249,6 +250,10 @@ window.__avatar = avatar;
 // Nova Coast life simulation reuses the active player, frontage inventory and vehicle controller.
 const lifeSim = createLifeSim({ walker: controls, footprints: hotels.userData.footprints ?? [], vehicles, avatar, people, scene, shot: SHOT });
 window.__lifeSim = lifeSim;
+// Stream new deterministic landscape/building chunks around the player while preserving the existing city systems.
+const worldStream = createNovaWorldStream(scene, walkWorld, QUALITY.tier);
+worldStream.update(camera);
+window.__worldStream = worldStream;
 // the art-deco minimap (N hides it, Shift+N north up): you and the saved car
 const _mmDir = new THREE.Vector3();
 const minimap = createMinimap({
@@ -587,6 +592,7 @@ function frame(t) {
   if (updateLod(camera)) requestShadow(); // DISTRICT
   prof('sky+lod');
   people.update(dt, camera); // PEOPLE
+  worldStream.update(camera);
   lifeSim.update(dt);
   if (!SHOT) exitDrivers.update(dt, camera);
   dynProps?.update(dt, camera);

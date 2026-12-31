@@ -5,7 +5,7 @@ import * as THREE from 'three';
  * It deliberately reuses the existing walker, Mixamo crowd and vehicle systems:
  * no second renderer, character rig, or competing physics loop is created.
  */
-const SHOPS = [
+const SHOP_KINDS = [
   ['Harbour Bakehouse', 'bakery', [['Pineapple bun', 18], ['Egg tart', 16], ['Milk tea', 22]]],
   ['Lantern Café', 'cafe', [['Hong Kong milk tea', 24], ['Iced lemon tea', 28], ['Toast set', 42]]],
   ['Pearl Pharmacy', 'pharmacy', [['First-aid kit', 48], ['Soap', 18], ['Hand cream', 36]]],
@@ -15,6 +15,9 @@ const SHOPS = [
   ['Needle & Thread', 'tailor', [['Repair service', 80], ['Shirt', 160], ['Trousers', 210]]],
   ['Cycle Works', 'cycle-shop', [['Helmet', 180], ['Bell', 35], ['Bike service', 120]]],
 ];
+// Expose the canonical registry for legacy gameplay modules that still read the global name.
+globalThis.SHOP_KINDS = SHOP_KINDS;
+const SHOPS = SHOP_KINDS;
 const OUTFITS = [
   { name: 'Everyday', top: '#b9d3e3', bottom: '#263b52' },
   { name: 'Streetwear', top: '#e2a44f', bottom: '#24262c' },

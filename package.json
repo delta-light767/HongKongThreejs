@@ -4,7 +4,7 @@
   "description": "Nova Coast Environment — interactive Three.js open-world environment",
   "main": "index.js",
   "scripts": {
-    "test": "node tools/life-sim-integration-test.mjs && node tools/world-inventory-test.mjs",
+    "test": "node tools/life-sim-integration-test.mjs && node tools/world-inventory-test.mjs && node tools/rocketbox-animation-test.mjs",
     "dev": "vite",
     "build": "vite build",
     "shots": "node tools/shots.mjs"

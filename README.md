@@ -1,4 +1,4 @@
-# HongKongThreejs · Causeway Bay 銅鑼灣
+# Nova Coast Environment · Causeway Bay 銅鑼灣
 
 The `main` branch contains the Hong Kong scene described below.
 
@@ -36,8 +36,8 @@ scene. The street names are real Causeway Bay streets.
 ## Running it locally
 
 ```
-git clone https://github.com/imsarah/HongKongThreejs.git
-cd HongKongThreejs
+git clone https://github.com/imsarah/Nova Coast Environment.git
+cd Nova Coast Environment
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # production build into dist/
@@ -321,7 +321,7 @@ Mixamo crowd and open-world driving ([CHANGELOG.md](CHANGELOG.md) has its full h
   [HDRI notes](public/environments/README.md), [canopy-lighting.js](src/world/canopy-lighting.js)
   and [contact-ao.js](src/renderer/contact-ao.js).
 - **Project presentation.** The page title, loading screen, control hints and documentation
-  describe HongKongThreejs and Causeway Bay. The Hong Kong implementation is published on
+  describe Nova Coast Environment and Causeway Bay. The Hong Kong implementation is published on
   `main`; Ocean Drive's original brief, history and licence attribution remain in the repo.
 
 The original Ocean Drive brief is kept in [PROMPT.md](PROMPT.md) for the record, with the Hong

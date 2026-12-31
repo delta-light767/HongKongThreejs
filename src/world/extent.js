@@ -26,7 +26,7 @@ function rects({ zMax, crossWest }) {
 }
 
 export const EXTENT = {
-  high: { rects: rects({ zMax: 560, crossWest: -90 }) },
+  high: { rects: rects({ zMax: 900, crossWest: -120 }) },
   medium: { rects: rects({ zMax: 560, crossWest: -90 }) },
   low: { rects: rects({ zMax: 560, crossWest: -90 }) },
 };

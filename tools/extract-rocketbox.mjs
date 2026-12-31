@@ -37,7 +37,7 @@ await fs.mkdir(textureDir, { recursive: true });
 
 const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const decodeDataUri = (value) => {
-  const match = /^data:([^;,]+);base64,([\\s\\S]+)$/.exec(value);
+  const match = /^data:([^;,]+);base64,([\s\S]+)$/.exec(value);
   if (!match) throw new Error('Unsupported embedded texture data URI.');
   return { mime: match[1], bytes: Buffer.from(match[2], 'base64') };
 };
@@ -71,13 +71,13 @@ for (const model of data.models) {
   });
 }
 await fs.writeFile(path.join(base, 'clips.json'), JSON.stringify(data.clips));
-await fs.writeFile(path.join(base, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\\n');
+await fs.writeFile(path.join(base, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 await fs.writeFile(path.join(base, 'NOTICE.txt'), [
   'Rocketbox character assets extracted from the user-provided offline HTML.',
   'The source identifies the character library as Microsoft Rocketbox, MIT License, Copyright Microsoft 2020.',
   'Keep this notice with the extracted assets and verify the source distribution terms before redistribution.',
   '',
-].join('\\n'));
+].join('\n'));
 console.log('Extracted ' + manifest.modelCount + ' GLBs, ' +
   manifest.models.reduce((n, m) => n + Object.keys(m.textures).length, 0) +
   ' textures, and ' + manifest.clipCount + ' animation clips into public/models/rocketbox/.');

@@ -75,24 +75,26 @@ export function createNovaWorldStream(scene, walkWorld, quality = 'low') {
     scene.add(root);
     return root;
   }
-  let lastCenter = null;
+  let lastCenter = null, pending = [], wantedKeys = new Set();
   function update(camera) {
     const cx=Math.floor(camera.position.x/SIZE), cz=Math.floor(camera.position.z/SIZE);
-    if(lastCenter && lastCenter.cx===cx && lastCenter.cz===cz) return;
-    lastCenter={cx,cz};
-    const wanted=[];
+    if(!lastCenter || lastCenter.cx!==cx || lastCenter.cz!==cz){
+      lastCenter={cx,cz};
+      const wanted=[];
     for(let dz=-KEEP;dz<=KEEP;dz++) for(let dx=-KEEP;dx<=KEEP;dx++){
       const x=cx+dx,z=cz+dz;
       wanted.push({x,z,d:dx*dx+dz*dz});
     }
     wanted.sort((a,b)=>a.d-b.d);
     const cap=Math.min(maxActive,(quality==='high'?25:quality==='medium'?16:9));
-    const keep=new Set(wanted.slice(0,cap).map(p=>p.x+','+p.z));
-    for(const [key,obj] of chunks) if(!keep.has(key)){scene.remove(obj);obj.traverse(o=>{if(o.geometry && o.geometry!==undefined) o.geometry.dispose();});chunks.delete(key);}
-    let built=0;
-    for(const p of wanted){
-      const key=p.x+','+p.z;
-      if(keep.has(key)&&!chunks.has(key)&&built<BUILD_BUDGET){chunks.set(key,makeChunk(p.x,p.z));built++;}
+      const keep=new Set(wanted.slice(0,cap).map(p=>p.x+','+p.z));
+      wantedKeys=keep;
+      for(const [key,obj] of chunks) if(!keep.has(key)){scene.remove(obj);obj.traverse(o=>{o.geometry?.dispose();});chunks.delete(key);}
+      pending=wanted.slice(0,cap).filter(p=>!chunks.has(p.x+','+p.z));
+    }
+    for(let built=0;built<BUILD_BUDGET&&pending.length;built++){
+      const p=pending.shift(), key=p.x+','+p.z;
+      if(wantedKeys.has(key)&&!chunks.has(key)) chunks.set(key,makeChunk(p.x,p.z));
     }
     // Extend the walking corridor as chunks are approached; never impose an artificial end.
     const reach=(Math.max(Math.abs(cz)+KEEP,5)*SIZE);

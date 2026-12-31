@@ -33,13 +33,14 @@ function detect() {
   const phone = !iPad && (/iPhone|iPod|Android.*Mobile|Mobile.*Firefox|IEMobile|Opera Mini/i.test(ua) || (IS_TOUCH && minSide < 600));
   const tablet = !phone && (iPad || /Android|Tablet/i.test(ua) || IS_TOUCH);
   const software = /SwiftShader|llvmpipe|softpipe|Microsoft Basic Render/i.test(r);
+  const legacyIntel = /Intel.*HD Graphics (4\d{2,3}|5\d{2,3})/i.test(r);
   const discrete = /NVIDIA|GeForce|Quadro|RTX|GTX|Radeon RX|Radeon Pro|Radeon \(TM\) RX|FirePro|Arc\(TM\) A|Intel.*Arc/i.test(r);
   const integrated = /Intel|UHD|Iris|Apple|Adreno|Mali|PowerVR|Radeon\(TM\) Graphics|Radeon Graphics|Vega \d+ Graphics/i.test(r);
   // current desktop cards (GeForce RTX / GTX 16xx, Radeon RX 6000+): room for the big sun map
   const strong = discrete && /RTX\s?[2-9]\d{2,3}|RTX\s?A\d{4}|GTX 16\d\d|Radeon (\(TM\) )?RX [6-9]\d{3}/i.test(r) &&
     !/Laptop|Max-Q|Mobile/i.test(r);
   let tier;
-  if (phone || software) tier = 'low';
+  if (phone || software || legacyIntel) tier = 'low';
   else if (tablet) tier = 'medium';
   else if (discrete) tier = 'high';
   else if (integrated) tier = 'medium';

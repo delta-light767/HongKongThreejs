@@ -3,6 +3,11 @@
 import assert from 'node:assert/strict';
 // Browser modules read location during initialization; provide the minimal Node test context.
 globalThis.location = { search: '' };
+globalThis.matchMedia = () => ({ matches: false });
+globalThis.navigator = { maxTouchPoints: 0, userAgent: 'Node.js', hardwareConcurrency: 8, deviceMemory: 8 };
+globalThis.screen = { width: 1920, height: 1080 };
+globalThis.devicePixelRatio = 1;
+globalThis.window = globalThis;
 const { HK_SHOP_CATALOG } = await import('../src/world/hk-buildings.js');
 const { OPEN_SPECS, BODY_NAMES } = await import('../src/vehicles/specs.js');
 const { SHOP_KINDS } = await import('../src/textures/shop-interiors.js');

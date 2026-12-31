@@ -1,7 +1,7 @@
 {
-  "name": "ocean-drive",
+  "name": "nova-coast-environment",
   "version": "1.0.0",
-  "description": "",
+  "description": "Nova Coast Environment — interactive Three.js open-world environment",
   "main": "index.js",
   "scripts": {
     "test": "node tools/world-inventory-test.mjs",

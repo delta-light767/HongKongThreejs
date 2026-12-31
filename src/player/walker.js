@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { EYE_HEIGHT, SEA_LEVEL } from '../world/layout.js';
 
-const WALK = 1.4, RUN = 5.0;            // m/s: Shift held, or Caps Lock on, runs
+const WALK = 2.25, RUN = 8.25;            // m/s: Shift held, or Caps Lock on, runs
 const TP = { dist: 3.4, height: 1.55, side: 0.45 };   // third-person camera: behind, up, over the right shoulder
 const RADIUS = 0.3;
 const STEP_UP = 0.46;                   // highest ledge that can be stepped onto

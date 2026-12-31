@@ -47,7 +47,7 @@ export const TOWER = { x: 5045, z: 5, deckHeight: 2.7 };
 export const TOWERS = [];
 
 // The walkable, fully detailed district: the original block plus 2-3 blocks each way.
-export const DISTRICT = { zMin: -340, zMax: 340 };
+export const DISTRICT = { zMin: -900, zMax: 900 };
 
 // Cross streets meeting the main road from the west (T intersections; the park is east).
 // hw: roadway half width, gap: half the gap between the hotel rows, R: curb-return

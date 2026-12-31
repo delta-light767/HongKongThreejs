@@ -44,7 +44,7 @@ export function createLifeSim({ walker, footprints = [], vehicles, avatar, peopl
   const style = document.createElement('style'); style.textContent = css; document.head.append(style);
   const hint = document.createElement('div'); hint.id = 'life-hint'; document.body.append(hint);
   const panel = document.createElement('div'); panel.id = 'life-panel';
-  panel.innerHTML = '<section id="life-card" role="dialog" aria-modal="true" aria-labelledby="life-title"><h2 id="life-title">Causeway Bay Life</h2><p id="life-copy"></p><div id="life-actions"></div><div id="life-status"></div><button id="life-close" type="button">Close · Esc</button></section>';
+  panel.innerHTML = '<section id="life-card" role="dialog" aria-modal="true" aria-labelledby="life-title"><h2 id="life-title">Nova Coast Life</h2><p id="life-copy"></p><div id="life-actions"></div><div id="life-status"></div><button id="life-close" type="button">Close · Esc</button></section>';
   document.body.append(panel);
   const copy = panel.querySelector('#life-copy'), actions = panel.querySelector('#life-actions'), status = panel.querySelector('#life-status');
   const close = () => { panel.classList.remove('open'); active = null; walker.active = wasActive; };
@@ -66,7 +66,7 @@ export function createLifeSim({ walker, footprints = [], vehicles, avatar, peopl
     status.textContent = `Wallet: HK$ ${money} · ${orderCount} completed interactions`;
     panel.classList.add('open');
   };
-  const shopMenu = shop => open(shop.name, 'A local Causeway Bay business. Choose a service or item; purchases update your in-game wallet.', [
+  const shopMenu = shop => open(shop.name, 'A local Nova Coast business. Choose a service or item; purchases update your in-game wallet.', [
     ...shop.products.map(([name, price]) => ({ label: `${name} · HK$ ${price}`, name, price })),
     { label: 'Ask staff about today’s specials', name: 'special', price: 0 },
   ], item => {
@@ -75,7 +75,7 @@ export function createLifeSim({ walker, footprints = [], vehicles, avatar, peopl
     money -= item.price; orderCount++;
     status.textContent = `Purchased ${item.name}. Remaining wallet: HK$ ${money}.`;
   });
-  const homeMenu = () => open('Your Hong Kong Apartment', 'Home base · Rest, get ready, and choose what to wear before heading back into the city.', [
+  const homeMenu = () => open('Your Nova Coast Apartment', 'Home base · Rest, get ready, and choose what to wear before heading back into the city.', [
     { label: 'Sleep · begin morning routine', action: 'sleep' },
     { label: 'Wake up and get out of bed', action: 'wake' },
     { label: 'Open wardrobe', action: 'wardrobe' },
@@ -83,7 +83,7 @@ export function createLifeSim({ walker, footprints = [], vehicles, avatar, peopl
   ], item => {
     if (item.action === 'sleep') { homeStage = 'sleeping'; status.textContent = 'Resting. The next wake-up starts the morning routine.'; return; }
     if (item.action === 'wake') { homeStage = 'awake'; orderCount++; status.textContent = 'Morning routine complete: you are ready to leave home.'; return; }
-    if (item.action === 'routine') { status.textContent = 'Routine: wake up · get dressed · visit local businesses · explore Causeway Bay · return home.'; return; }
+    if (item.action === 'routine') { status.textContent = 'Routine: wake up · get dressed · visit local businesses · explore Nova Coast · return home.'; return; }
     open('Wardrobe', 'Choose a clothing preset. This records the selected outfit; character material retinting is not yet connected.', OUTFITS.map((o, i) => ({ label: o.name, index: i })), choice => {
       outfitIndex = choice.index; status.textContent = `Selected outfit: ${OUTFITS[outfitIndex].name}. Visual avatar retint is pending.`;
     });

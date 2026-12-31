@@ -15,7 +15,7 @@ import { registerLod } from './lod.js';
 import { QUALITY } from '../quality.js';
 import { mulberry32 } from '../textures/noise.js';
 import { cityTextureSet } from '../textures/city.js';
-import { shopInteriorAtlas, SHOP_TYPES, SHOP_INTERIOR_GLSL } from '../textures/shop-interiors.js';
+import { shopInteriorAtlas, SHOP_TYPES, SHOP_KINDS, SHOP_INTERIOR_GLSL } from '../textures/shop-interiors.js';
 import { acRunoffTexture } from '../textures/facade-weather.js';
 import { BUILDING_SURFACE_GLSL } from '../textures/building-surfaces.js';
 

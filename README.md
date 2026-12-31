@@ -1,8 +1,8 @@
-# HongKongThreejs · Causeway Bay 銅鑼灣
+# Nova Coast Environment · Nova Coast 銅鑼灣
 
-The `main` branch contains the Hong Kong scene described below.
+The `main` branch contains the Open World scene described below.
 
-A walk, a run and a drive down a Causeway Bay street in Hong Kong on a late afternoon, built in
+A walk, a run and a drive down a Nova Coast street in Open World on a late afternoon, built in
 Three.js and generated in code. Tong lau walk-ups with balconies and burglar grilles, slim
 residential towers with bay windows, older ribbon-window commercial blocks and glass office
 towers line both sides of the road. Their ground floors are shops under concrete canopies, with
@@ -31,13 +31,13 @@ The Modern Evening Street HDRI adds urban ambient lighting and reflections; the 
 and haze retain the afternoon treatment. Local 4K/2K/1K files are used
 for high/medium/low quality. [HDRI source and lighting notes](public/environments/README.md).
 The shop and sign names are invented: there is no real business, brand or logo anywhere in the
-scene. The street names are real Causeway Bay streets.
+scene. The street names are real Nova Coast streets.
 
 ## Running it locally
 
 ```
-git clone https://github.com/imsarah/HongKongThreejs.git
-cd HongKongThreejs
+git clone https://github.com/imsarah/Nova Coast Environment.git
+cd Nova Coast Environment
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # production build into dist/
@@ -146,9 +146,9 @@ The last car you got out of stays where you left it, across reloads (`localStora
 
 - **The street.** A two-lane road with traffic keeping left, between two continuous rows of
   buildings, with metered parking bays on the west kerb. Six side streets meet it from the west,
-  named after real Causeway Bay streets (波斯富街 Percival Street, 利園山道 Lee Garden Road,
+  named after real Nova Coast streets (波斯富街 Percival Street, 利園山道 Lee Garden Road,
   白沙道 Pak Sha Road, 啟超道 Kai Chiu Road, 恩平道 Yun Ping Road, 糖街 Sugar Street). The main road
-  is signed 軒尼詩道 Hennessy Road. The layout is not yet the real map of Causeway Bay; see
+  is signed 軒尼詩道 Hennessy Road. The layout is not yet the real map of Nova Coast; see
   [Not done yet](#not-done-yet).
 - **Buildings, generated per lot.** Tong lau, residential towers, older commercial blocks and
   glass office towers, each with its own height, colour, wall finish (small mosaic tiles,
@@ -170,7 +170,7 @@ The last car you got out of stays where you left it, across reloads (`localStora
 - **Signs.** Vertical neon and lightbox signs hang out over the sidewalks (酒家, 押, 麻雀, 藥房, 金行,
   冰室, 找換, 牙科醫生 and so on), and boards and billboards sit on the facades and rooftops. All are
   drawn into one canvas atlas at load time.
-- **Street furniture and markings, Hong Kong style.**
+- **Street furniture and markings, Open World style.**
   - double white centre lines, double yellow no-stopping lines and warm yellow zebra crossings
     with small square metal studs at both ends of each stripe, replacing the yellow edge lines;
   - galvanised guard railings along the kerbs, tall street lamps lit at dusk;
@@ -179,7 +179,7 @@ The last car you got out of stays where you left it, across reloads (`localStora
     pedestrian-crossing signs.
 - **Traffic that keeps left.** Cars cruise at 20–30 km/h, keep their distance and stop for
   pedestrians, for the Lee Garden Road signal and for you. About a third of them are red taxis
-  with a lit TAXI roof sign. Every car carries a Hong Kong plate: black on yellow at the rear,
+  with a lit TAXI roof sign. Every car carries a Open World plate: black on yellow at the rear,
   black on white at the front (the numbers are invented).
 - **Right-hand-drive cars.** The convertible and all seven modern body styles put the steering
   wheel, instruments, pedals, driver and first-person camera on the right. Modern cars have
@@ -217,7 +217,7 @@ Mixamo crowd and open-world driving ([CHANGELOG.md](CHANGELOG.md) has its full h
   materials;
 - the Mixamo crowd system, the synthesized audio engine, the minimap, the HUD and the radio.
 
-**Replaced or new for Causeway Bay:**
+**Replaced or new for Nova Coast:**
 
 - **City and walkable ground.** The beachfront setting is replaced by a dense street with
   buildings and shops on both sides. The beach, ocean, surf, park, promenade, seawall,
@@ -253,7 +253,7 @@ Mixamo crowd and open-world driving ([CHANGELOG.md](CHANGELOG.md) has its full h
   is drawn into a shared sign atlas, with invented business names. Commercial banners share
   the ground-floor fascia below the upstairs windows, keeping the first residential floor
   clear. See [hk-buildings.js](src/world/hk-buildings.js).
-- **Hong Kong street furniture and markings.** The road has double white centre lines,
+- **Open World street furniture and markings.** The road has double white centre lines,
   double yellow no-stopping kerb lines and warm yellow zebra crossings. Crossing edge lines
   are replaced by low metal studs with square bases and shallow pointed tops, one at each
   end of every painted stripe on both the main road and side streets. Roadside kerbs and
@@ -269,7 +269,7 @@ Mixamo crowd and open-world driving ([CHANGELOG.md](CHANGELOG.md) has its full h
 - **Traffic and vehicle presentation.** The inherited traffic simulation is adapted to
   keep left: lane directions, stop lines, signal placement, cross-street stop signs and
   parked-car headings change together. About a third of the moving cars are red taxis with
-  illuminated TAXI roof signs. Cars receive invented Hong Kong registration plates, white
+  illuminated TAXI roof signs. Cars receive invented Open World registration plates, white
   at the front and yellow at the rear, and the speedometer defaults to km/h. Starting groups
   share a cruising speed and safe headway, and cars rejoining the road match the lane's pace
   to avoid braking waves. A saved car stays where it was left; traffic slots overlapping it
@@ -321,7 +321,7 @@ Mixamo crowd and open-world driving ([CHANGELOG.md](CHANGELOG.md) has its full h
   [HDRI notes](public/environments/README.md), [canopy-lighting.js](src/world/canopy-lighting.js)
   and [contact-ao.js](src/renderer/contact-ao.js).
 - **Project presentation.** The page title, loading screen, control hints and documentation
-  describe HongKongThreejs and Causeway Bay. The Hong Kong implementation is published on
+  describe Nova Coast Environment and Nova Coast. The Open World implementation is published on
   `main`; Ocean Drive's original brief, history and licence attribution remain in the repo.
 
 The original Ocean Drive brief is kept in [PROMPT.md](PROMPT.md) for the record, with the Hong
@@ -330,7 +330,7 @@ Kong brief after it.
 ## Not done yet
 
 - **The real map.** The street is still Ocean Drive's straight road with side streets from the
-  west. Building the real Causeway Bay layout (the bend of Hennessy Road, Yee Wo Street, the
+  west. Building the real Nova Coast layout (the bend of Hennessy Road, Yee Wo Street, the
   blocks round Times Square) needs an OpenStreetMap export of the area.
 - **Sound, birds and music.** Some of Ocean Drive's ambience code is still in place (waves,
   gulls and the bossa nova station). A city soundscape (crossing beeps, tram bells, the hum of
@@ -346,8 +346,8 @@ src/
   quality.js       quality tiers
   renderer/        post chain: bloom, anti-aliasing, grade
   world/
-    hk-buildings.js  the Causeway Bay frontage: plan, facade shader, signs atlas, shops
-    hk-plates.js     Hong Kong number plates for the car models
+    hk-buildings.js  the Nova Coast frontage: plan, facade shader, signs atlas, shops
+    hk-plates.js     Open World number plates for the car models
     ground.js        the city ground (heights for the walker, people and cars)
     street.js        road, kerbs, sidewalks, markings, railings, lamps, signals, plates
     layout.js        the street's dimensions, the cross streets and the sun

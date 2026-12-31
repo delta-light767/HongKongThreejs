@@ -1,11 +1,11 @@
-# Causeway Bay life-simulation integration
+# Nova Coast Environment — life-simulation integration
 
 ## Branch and baseline
 
 - Repository: `delta-light767/HongKongThreejs`
 - Development branch: `feature/life-sim-integration`
-- Base: the repository's `main` branch, retaining the Causeway Bay / Hong Kong scene.
-- The Hong Kong project is being edited in place. The standalone `city-world-v16.html` is a source for selected systems and assets, not a replacement for the Hong Kong project.
+- Base: the repository's `main` branch, retaining the Nova Coast / Open World scene.
+- The Open World project is being edited in place. The standalone `city-world-v16.html` is a source for selected systems and assets, not a replacement for the Open World project.
 
 ## What this first integration adds
 
@@ -17,7 +17,7 @@
 
 ## Existing systems deliberately retained
 
-- Hong Kong Causeway Bay buildings, street geometry, bilingual sign artwork, traffic layout and left-side traffic.
+- Open World Nova Coast buildings, street geometry, bilingual sign artwork, traffic layout and left-side traffic.
 - Existing Mixamo people, shared animation clips, pedestrian crowd update and seated traffic drivers.
 - Existing vehicle models, parked fleet, door-entry logic, driver seating, vehicle physics, chase camera, radio and traffic simulation.
 - Existing low/medium/high quality tiers and WebGL renderer.
@@ -28,12 +28,12 @@ The re-uploaded source has now been inspected. The complete source inventory is 
 
 Key findings:
 - 16 skinned Rocketbox human models (9 male, 7 female) and 22 matching animation clips.
-- The clips use the `Bip01_*` rig. The Hong Kong repository's current crowd uses the Mixamo `mixamorig*` rig; direct track assignment is incompatible. The Rocketbox assets should first run on their own rig, with retargeting treated as a separate validated task.
+- The clips use the `Bip01_*` rig. The Open World repository's current crowd uses the Mixamo `mixamorig*` rig; direct track assignment is incompatible. The Rocketbox assets should first run on their own rig, with retargeting treated as a separate validated task.
 - 162 embedded GLB asset entries across characters, buildings, shops/interiors, vehicles and props.
 - Source runtime constructs include 16 procedural traffic cars plus a player car, 10 auto-rickshaw instances, 10 procedural bicycle/motorcycle-like rider groups, and 24 procedural shop instances.
-- The source contains a staged wake-up / get-up / wardrobe routine and procedural shop interiors, products, purchase, carry and eat interactions. These are implementation references, not yet integrated into the Hong Kong scene.
+- The source contains a staged wake-up / get-up / wardrobe routine and procedural shop interiors, products, purchase, carry and eat interactions. These are implementation references, not yet integrated into the Open World scene.
 
-The source is statically inspected only. Its embedded models and clips have not yet been extracted into the Hong Kong repository or browser-tested there.
+The source is statically inspected only. Its embedded models and clips have not yet been extracted into the Open World repository or browser-tested there.
 
 ## Important current limitations
 
@@ -49,7 +49,7 @@ This is an initial code integration, not a completed life-simulation game:
 
 The repository already has a parked fleet path: each parked spot is taken, its static collider disabled, a live vehicle created, and a player driver attached when the user enters at a door. The existing `tools/any-car-test.mjs` checks the generic fleet takeover flow for representative body classes. It does not, by itself, prove that every rendered vehicle instance in every runtime scene is rideable. A full runtime registry audit should compare all loaded parked fleet entries and moving traffic instances against the drivable-entry registry, then attempt door entry for every unique body type.
 
-The v16 source has additional vehicle models and rider groups, but these have not been transplanted into HongKongThreejs. Keep the Hong Kong vehicle system as the authority for driving physics and add compatible vehicle types through its existing registry rather than introducing a second controller.
+The v16 source has additional vehicle models and rider groups, but these have not been transplanted into HongKongThreejs. Keep the Open World vehicle system as the authority for driving physics and add compatible vehicle types through its existing registry rather than introducing a second controller.
 
 ## Next acceptance gates
 

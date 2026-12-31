@@ -1,9 +1,11 @@
 // Source-level completeness gate for the Hong Kong business and vehicle catalogues.
 // Run with: npm test
 import assert from 'node:assert/strict';
-import { HK_SHOP_CATALOG } from '../src/world/hk-buildings.js';
-import { OPEN_SPECS, BODY_NAMES } from '../src/vehicles/specs.js';
-import { SHOP_KINDS } from '../src/textures/shop-interiors.js';
+// Browser modules read location during initialization; provide the minimal Node test context.
+globalThis.location = { search: '' };
+const { HK_SHOP_CATALOG } = await import('../src/world/hk-buildings.js');
+const { OPEN_SPECS, BODY_NAMES } = await import('../src/vehicles/specs.js');
+const { SHOP_KINDS } = await import('../src/textures/shop-interiors.js');
 
 assert.equal(HK_SHOP_CATALOG.length, 32, 'all 32 authored Hong Kong business identities must be registered');
 assert.equal(new Set(HK_SHOP_CATALOG.map((s) => s.id)).size, HK_SHOP_CATALOG.length, 'shop IDs must be unique');

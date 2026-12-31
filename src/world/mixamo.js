@@ -43,7 +43,12 @@ export function preloadPeople() {
   if (pending) return pending;
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const get = (f) => loader.loadAsync(`models/people/${f}.glb`).catch((e) => { console.warn(`people: ${f}.glb failed`, e); return null; });
-  const names = QUALITY.tier === 'low' ? LOW_SET : Object.keys(CHARACTERS);
+  // Keep the startup character set deliberately small on every GPU tier.
+  // Crowd agents can reuse these four rigs; loading all nine variants before the first
+  // playable frame adds several GLB/texture decodes and shader variants without improving
+  // the first view. The remaining character definitions stay available for future streamed
+  // role packs rather than blocking startup.
+  const names = LOW_SET;
   pending = Promise.all([get('clips'), get('skate'), ...names.map((n) => get(n + TEX))]).then(([clips, skate, ...chars]) => {
     if (!clips) return null;
     const lib = prepClips(clips);
